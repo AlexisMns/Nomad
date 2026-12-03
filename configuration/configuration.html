@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Adaptation aux téléphones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOMAD - Configuration</title>
+
+    <!-- Liaison avec le fichier CSS -->
+    <link rel="stylesheet" href="configuration.css">
+</head>
+
+<body>
+
+    <!-- En-tête de la page -->
+    <header>
+        <h1>NOMAD</h1>
+        <h2>⚙️ Configuration</h2>
+        <p>Personnalise ton application de survie.</p>
+    </header>
+
+    <main class="container">
+
+        <form id="config-form">
+
+            <!-- Profil utilisateur -->
+            <section class="categorie">
+
+                <h2>👤 Profil utilisateur</h2>
+
+                <label for="username">
+                    Nom ou pseudonyme
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Ton pseudonyme"
+                    maxlength="50"
+                >
+
+                <label for="emergency-contact">
+                    Contact d'urgence
+                </label>
+
+                <input
+                    type="tel"
+                    id="emergency-contact"
+                    placeholder="Numéro de téléphone"
+                >
+
+            </section>
+
+            <!-- Apparence et préférences -->
+            <section class="categorie">
+
+                <h2>🎨 Apparence et préférences</h2>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="dark-mode" checked>
+                    Activer le mode sombre
+                </label>
+
+                <label for="language">
+                    Langue préférée
+                </label>
+
+                <select id="language">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                </select>
+
+                <label for="units">
+                    Unité de distance
+                </label>
+
+                <select id="units">
+                    <option value="km">Kilomètres (km)</option>
+                    <option value="mi">Miles (mi)</option>
+                </select>
+
+            </section>
+
+            <!-- Localisation et sécurité -->
+            <section class="categorie">
+
+                <h2>🛡️ Localisation et sécurité</h2>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="gps" checked>
+                    Activer la géolocalisation GPS
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="alerts" checked>
+                    Activer les alertes de sécurité
+                </label>
+
+                <p class="information">
+                    Ces préférences seront utilisées par les
+                    autres fonctionnalités de NOMAD.
+                </p>
+
+            </section>
+
+            <!-- Message de confirmation -->
+            <p id="message" aria-live="polite"></p>
+
+            <!-- Bouton de sauvegarde -->
+            <button type="submit" id="save-btn">
+                Enregistrer les paramètres
+            </button>
+
+            <!-- Bouton de réinitialisation -->
+            <button type="button" id="reset-btn">
+                Réinitialiser les paramètres
+            </button>
+
+        </form>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>NOMAD - Nuit de l'Info 2026</p>
+    </footer>
+
+    <!-- Liaison avec le fichier JavaScript -->
+    <script src="configuration.js"></script>
+
+</body>
+
+</html>

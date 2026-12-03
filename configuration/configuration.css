@@ -1,0 +1,197 @@
+
+/* Variables du thème sombre */
+:root {
+    --background: #141e19;
+    --card: #233229;
+    --text: #ffffff;
+    --secondary-text: #b7c9bb;
+    --accent: #8cce91;
+    --input: #34453a;
+    --border: #526658;
+    --button-text: #141e19;
+}
+
+/* Variables du thème clair */
+body.light-mode {
+    --background: #f2f6f2;
+    --card: #ffffff;
+    --text: #202b23;
+    --secondary-text: #526658;
+    --accent: #326c39;
+    --input: #e8eee8;
+    --border: #b5c5b7;
+    --button-text: #ffffff;
+}
+
+/* Configuration générale */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* En-tête */
+header {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    color: var(--accent);
+    font-size: 40px;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+header p {
+    color: var(--secondary-text);
+}
+
+/* Conteneur principal */
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Blocs des catégories */
+.categorie {
+    background-color: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* Titres des catégories */
+.categorie h2 {
+    color: var(--accent);
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Textes des champs */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+/* Champs de saisie et listes déroulantes */
+input[type="text"],
+input[type="tel"],
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: var(--input);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+/* Texte indicatif des champs */
+input::placeholder {
+    color: var(--secondary-text);
+}
+
+/* Champ sélectionné */
+input:focus,
+select:focus,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Lignes contenant les cases à cocher */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+/* Cases à cocher */
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* Texte informatif */
+.information {
+    color: var(--secondary-text);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Configuration générale des boutons */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* Bouton de sauvegarde */
+#save-btn {
+    background-color: var(--accent);
+    color: var(--button-text);
+    border: none;
+    font-weight: bold;
+}
+
+/* Bouton de réinitialisation */
+#reset-btn {
+    background-color: transparent;
+    color: var(--text);
+    border: 1px solid var(--accent);
+}
+
+/* Effet au survol */
+button:hover {
+    opacity: 0.8;
+}
+
+/* Message de confirmation */
+#message {
+    color: var(--accent);
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Pied de page */
+footer {
+    text-align: center;
+    color: var(--secondary-text);
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* Adaptation aux téléphones */
+@media (max-width: 600px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .categorie {
+        padding: 15px;
+    }
+}
