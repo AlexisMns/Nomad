@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Adaptation aux téléphones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOMAD - Check-list</title>
+
+    <!-- Liaison avec le fichier CSS -->
+    <link rel="stylesheet" href="checklist.css">
+</head>
+
+<body>
+
+    <!-- En-tête de la page -->
+    <header>
+        <h1>NOMAD</h1>
+        <h2>Check-list de survie</h2>
+        <p>Prépare ton équipement avant de partir.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Barre de progression -->
+        <section class="progression">
+
+            <h2>Progression</h2>
+
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+
+            <p id="progress-text">
+                0 / 10 équipements préparés (0 %)
+            </p>
+
+        </section>
+
+        <!-- Catégorie : eau et alimentation -->
+        <section class="categorie">
+
+            <h2>💧 Eau et alimentation</h2>
+
+            <label>
+                <input type="checkbox" id="gourde">
+                Gourde d'eau
+            </label>
+
+            <label>
+                <input type="checkbox" id="filtre">
+                Filtre à eau
+            </label>
+
+            <label>
+                <input type="checkbox" id="nourriture">
+                Réserves alimentaires
+            </label>
+
+        </section>
+
+        <!-- Catégorie : équipement -->
+        <section class="categorie">
+
+            <h2>🎒 Équipement de survie</h2>
+
+            <label>
+                <input type="checkbox" id="lampe">
+                Lampe torche
+            </label>
+
+            <label>
+                <input type="checkbox" id="couverture">
+                Couverture de survie
+            </label>
+
+            <label>
+                <input type="checkbox" id="couteau">
+                Couteau multifonction
+            </label>
+
+            <label>
+                <input type="checkbox" id="boussole">
+                Boussole
+            </label>
+
+        </section>
+
+        <!-- Catégorie : santé et sécurité -->
+        <section class="categorie">
+
+            <h2>🛡️ Santé et sécurité</h2>
+
+            <label>
+                <input type="checkbox" id="secours">
+                Trousse de premiers secours
+            </label>
+
+            <label>
+                <input type="checkbox" id="sifflet">
+                Sifflet de détresse
+            </label>
+
+            <label>
+                <input type="checkbox" id="telephone">
+                Téléphone chargé
+            </label>
+
+        </section>
+
+        <!-- Message de fin -->
+        <p id="message" aria-live="polite"></p>
+
+        <!-- Bouton de réinitialisation -->
+        <button id="reset-btn">
+            Réinitialiser la check-list
+        </button>
+
+    </main>
+
+    <footer>
+        <p>NOMAD - Nuit de l'Info 2026</p>
+    </footer>
+
+    <!-- Liaison avec le fichier JavaScript -->
+    <script src="checklist.js"></script>
+
+</body>
+
+</html>
