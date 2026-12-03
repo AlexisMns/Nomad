@@ -1,0 +1,9 @@
+/* Dimensions du conteneur de la carte */
+#map {
+
+    /* Hauteur de la carte en pixels */
+    height: 500px;
+
+    /* La carte occupe toute la largeur disponible */
+    width: 100%;
+}
