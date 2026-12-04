@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node --watch server.js"
+    "start": "node --env-file-if-exists=.env server.js"
   },
   "repository": {
     "type": "git",
@@ -18,5 +18,10 @@
   "bugs": {
     "url": "https://github.com/AlexisMns/Nomad/issues"
   },
-  "homepage": "https://github.com/AlexisMns/Nomad#readme"
+  "homepage": "https://github.com/AlexisMns/Nomad#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "openai": "^7.69.0",
+    "zod": "^4.6.7"
+  }
 }

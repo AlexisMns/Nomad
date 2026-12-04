@@ -1,0 +1,113 @@
+{
+  "explorateur": {
+    "id": "EXP-042",
+    "prenom": "Alexis",
+    "nom": "Martin",
+    "age": 31,
+    "groupeSanguin": "O+",
+    "allergies": ["pénicilline"],
+    "mission": "Traversée du glacier Vatnajökull",
+    "jourMission": 4,
+    "dureeMission": 12,
+    "position": {
+      "lat": 64.4167,
+      "lon": -16.8,
+      "altitude": 1420,
+      "lieu": "Plateau central du Vatnajökull, Islande",
+      "derniereMaj": "2026-12-04T09:30:00+00:00"
+    }
+  },
+
+  "vitals": {
+    "rythmeCardiaque": 78,
+    "spo2": 97,
+    "temperature": 36.8,
+    "tensionSystolique": 122,
+    "tensionDiastolique": 79,
+    "frequenceRespiratoire": 16,
+    "hydratation": 72,
+    "fatigue": 35,
+    "derniereMaj": "2026-12-04T09:30:00+00:00"
+  },
+
+  "seuils": {
+    "rythmeCardiaque": { "min": 50, "max": 120, "unite": "bpm" },
+    "spo2": { "min": 92, "unite": "%" },
+    "temperature": { "min": 35.5, "max": 38.0, "unite": "°C" },
+    "tensionSystolique": { "min": 90, "max": 140, "unite": "mmHg" },
+    "frequenceRespiratoire": { "min": 12, "max": 24, "unite": "/min" },
+    "hydratation": { "min": 50, "unite": "%" },
+    "fatigue": { "max": 80, "unite": "%" }
+  },
+
+  "historiqueVitals": [
+    { "heure": "2026-12-04T04:30:00+00:00", "rythmeCardiaque": 62, "spo2": 98, "temperature": 36.5 },
+    { "heure": "2026-12-04T05:30:00+00:00", "rythmeCardiaque": 65, "spo2": 98, "temperature": 36.6 },
+    { "heure": "2026-12-04T06:30:00+00:00", "rythmeCardiaque": 88, "spo2": 97, "temperature": 36.9 },
+    { "heure": "2026-12-04T07:30:00+00:00", "rythmeCardiaque": 94, "spo2": 96, "temperature": 37.1 },
+    { "heure": "2026-12-04T08:30:00+00:00", "rythmeCardiaque": 85, "spo2": 96, "temperature": 36.9 },
+    { "heure": "2026-12-04T09:30:00+00:00", "rythmeCardiaque": 78, "spo2": 97, "temperature": 36.8 }
+  ],
+
+  "equipment": [
+    { "id": 1, "nom": "Oxygène", "categorie": "survie", "niveau": 82, "max": 100, "unite": "%", "seuilAlerte": 25, "etat": "ok" },
+    { "id": 2, "nom": "Batterie tablette", "categorie": "énergie", "niveau": 45, "max": 100, "unite": "%", "seuilAlerte": 20, "etat": "ok" },
+    { "id": 3, "nom": "Batterie de secours", "categorie": "énergie", "niveau": 90, "max": 100, "unite": "%", "seuilAlerte": 20, "etat": "ok" },
+    { "id": 4, "nom": "Eau", "categorie": "survie", "niveau": 2.5, "max": 4, "unite": "L", "seuilAlerte": 1, "etat": "ok" },
+    { "id": 5, "nom": "Rations alimentaires", "categorie": "survie", "niveau": 9, "max": 15, "unite": "repas", "seuilAlerte": 3, "etat": "ok" },
+    { "id": 6, "nom": "Carburant réchaud", "categorie": "survie", "niveau": 0.4, "max": 1, "unite": "L", "seuilAlerte": 0.2, "etat": "ok" },
+    { "id": 7, "nom": "Balise GPS", "categorie": "communication", "niveau": 100, "max": 100, "unite": "%", "seuilAlerte": 20, "etat": "ok" },
+    { "id": 8, "nom": "Trousse de secours", "categorie": "médical", "niveau": 1, "max": 1, "unite": "kit", "seuilAlerte": 0, "etat": "complète" },
+    { "id": 9, "nom": "Crampons", "categorie": "matériel", "niveau": 1, "max": 1, "unite": "paire", "seuilAlerte": 0, "etat": "usure légère" },
+    { "id": 10, "nom": "Tente", "categorie": "matériel", "niveau": 1, "max": 1, "unite": "unité", "seuilAlerte": 0, "etat": "ok" }
+  ],
+
+  "trips": [
+    {
+      "id": 1,
+      "nom": "Étape 4 : traversée du plateau",
+      "depart": { "nom": "Camp 3", "lat": 64.3833, "lon": -16.95 },
+      "destination": { "nom": "Camp 4", "lat": 64.47, "lon": -16.55 },
+      "date": "2026-12-04",
+      "distanceKm": 19,
+      "dureeEstimeeH": 7,
+      "denivelePositif": 310,
+      "difficulte": "difficile",
+      "statut": "en cours",
+      "progression": 35
+    },
+    {
+      "id": 2,
+      "nom": "Étape 5 : descente vers le refuge",
+      "depart": { "nom": "Camp 4", "lat": 64.47, "lon": -16.55 },
+      "destination": { "nom": "Refuge Kverkfjöll", "lat": 64.6667, "lon": -16.6833 },
+      "date": "2026-12-05",
+      "distanceKm": 24,
+      "dureeEstimeeH": 8,
+      "denivelePositif": 120,
+      "difficulte": "moyenne",
+      "statut": "prévu",
+      "progression": 0
+    },
+    {
+      "id": 3,
+      "nom": "Étape 3 : montée sur le glacier",
+      "depart": { "nom": "Camp 2", "lat": 64.3, "lon": -16.7 },
+      "destination": { "nom": "Camp 3", "lat": 64.3833, "lon": -16.95 },
+      "date": "2026-12-03",
+      "distanceKm": 16,
+      "dureeEstimeeH": 6,
+      "denivelePositif": 650,
+      "difficulte": "difficile",
+      "statut": "terminé",
+      "progression": 100
+    }
+  ],
+
+  "suivi": [
+    { "heure": "2026-12-04T06:30:00+00:00", "lat": 64.3833, "lon": -16.95, "altitude": 1380, "note": "Départ du camp 3" },
+    { "heure": "2026-12-04T07:30:00+00:00", "lat": 64.392, "lon": -16.91, "altitude": 1405 },
+    { "heure": "2026-12-04T08:30:00+00:00", "lat": 64.405, "lon": -16.86, "altitude": 1415, "note": "Pause, crevasse contournée" },
+    { "heure": "2026-12-04T09:30:00+00:00", "lat": 64.4167, "lon": -16.8, "altitude": 1420 }
+  ]
+}
