@@ -1,9 +1,766 @@
-/* Dimensions du conteneur de la carte */
+
+/* ============================================
+   NOMAD - DESIGN SYSTEM
+   ============================================ */
+
+:root {
+
+    --background: #0d131b;
+    --panel: #151e28;
+    --card: #1b2632;
+    --border: #2b3948;
+
+    --accent: #d6b47c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fb923c;
+    --blue: #3b82f6;
+
+    --radius: 12px;
+}
+
+
+/* ============================================
+   CONFIGURATION GÉNÉRALE
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+svg {
+    flex-shrink: 0;
+}
+
+
+/* ============================================
+   EN-TÊTE
+   ============================================ */
+
+.topbar {
+
+    min-height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 28px;
+
+    background: var(--panel);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-icon {
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--accent);
+    color: var(--background);
+
+    border-radius: 12px;
+}
+
+.brand-icon svg {
+
+    width: 32px;
+    height: 32px;
+}
+
+.brand h1 {
+
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 7px;
+
+    color: var(--accent);
+}
+
+.brand span {
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: var(--muted);
+}
+
+.system-status {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--success);
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+
+    width: 9px;
+    height: 9px;
+
+    background: var(--success);
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px var(--success);
+
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+
+/* ============================================
+   STRUCTURE DU COCKPIT
+   ============================================ */
+
+.cockpit {
+
+    flex: 1;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 340px;
+
+    gap: 20px;
+
+    padding: 20px;
+}
+
+
+/* ============================================
+   PANNEAU CARTOGRAPHIQUE
+   ============================================ */
+
+.map-panel {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    overflow: hidden;
+}
+
+.panel-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-title {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.panel-title svg {
+
+    width: 20px;
+    height: 20px;
+
+    color: var(--accent);
+}
+
+.panel-title h2 {
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.simulation-label {
+
+    padding: 7px 12px;
+
+    background: rgba(214, 180, 124, 0.08);
+
+    border: 1px solid rgba(214, 180, 124, 0.3);
+    border-radius: 6px;
+
+    color: var(--accent);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.map-container {
+
+    position: relative;
+
+    flex: 1;
+
+    display: flex;
+
+    min-height: 450px;
+}
+
 #map {
 
-    /* Hauteur de la carte en pixels */
-    height: 500px;
+    flex: 1;
 
-    /* La carte occupe toute la largeur disponible */
     width: 100%;
+    min-height: 450px;
+
+    cursor: crosshair;
+
+    background: #d6c6a5;
+
+    z-index: 1;
+}
+
+#map.leaflet-dragging,
+#map .leaflet-dragging {
+
+    cursor: grabbing;
+}
+
+
+/* ============================================
+   LÉGENDE CARTOGRAPHIQUE
+   ============================================ */
+
+.map-legend {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 22px;
+
+    padding: 18px;
+
+    border-top: 1px solid var(--border);
+}
+
+.legend-item {
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+.legend-dot {
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+}
+
+.explorer {
+    background: var(--blue);
+}
+
+.camp {
+    background: var(--success);
+}
+
+.storm {
+    background: var(--danger);
+}
+
+.rockslide {
+    background: var(--warning);
+}
+
+.legend-route {
+
+    width: 22px;
+
+    border-top: 3px dashed var(--blue);
+}
+
+
+/* ============================================
+   PANNEAU LATÉRAL
+   ============================================ */
+
+.sidebar {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.sidebar-title {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 5px 2px 8px;
+}
+
+.sidebar-title svg {
+
+    width: 19px;
+    height: 19px;
+
+    color: var(--accent);
+}
+
+.sidebar-title h2 {
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* ============================================
+   CARTES D'INFORMATIONS
+   ============================================ */
+
+.info-card {
+
+    padding: 20px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    transition: border-color 0.2s ease;
+}
+
+.info-card:hover {
+
+    border-color: rgba(214, 180, 124, 0.45);
+}
+
+.card-title {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+
+    color: var(--accent);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.card-title svg {
+
+    width: 18px;
+    height: 18px;
+}
+
+.coordinates {
+
+    font-family: Consolas, monospace;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--text);
+
+    overflow-wrap: anywhere;
+}
+
+.metric {
+
+    font-size: 21px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    color: var(--text);
+
+    font-variant-numeric: tabular-nums;
+}
+
+.card-description {
+
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 11px;
+
+    color: var(--muted);
+}
+
+
+/* ============================================
+   ÉTATS DE NAVIGATION
+   ============================================ */
+
+.navigation-status {
+
+    margin-top: 10px;
+
+    padding: 10px 12px;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+.status-safe {
+
+    color: var(--success);
+
+    background: rgba(74, 222, 128, 0.08);
+
+    border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.status-danger {
+
+    color: var(--danger);
+
+    background: rgba(248, 113, 113, 0.08);
+
+    border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+
+/* ============================================
+   SURVEILLANCE DES RISQUES
+   ============================================ */
+
+.risk-item {
+
+    padding: 14px 0;
+}
+
+.risk-item + .risk-item {
+
+    border-top: 1px solid var(--border);
+}
+
+.risk-item:last-child {
+
+    padding-bottom: 0;
+}
+
+.risk-title {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.risk-title svg {
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--warning);
+}
+
+.risk-distance {
+
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* ============================================
+   PERSONNALISATION DE LEAFLET
+   ============================================ */
+
+.leaflet-bar {
+
+    border: 1px solid var(--border) !important;
+
+    border-radius: 8px !important;
+
+    overflow: hidden;
+}
+
+.leaflet-bar a {
+
+    background: var(--panel) !important;
+    color: var(--text) !important;
+
+    border-bottom-color: var(--border) !important;
+}
+
+.leaflet-bar a:hover {
+
+    background: var(--accent) !important;
+    color: var(--background) !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+
+    background: var(--panel);
+    color: var(--text);
+}
+
+.leaflet-popup-content-wrapper {
+
+    border-radius: 10px;
+
+    border: 1px solid var(--border);
+}
+
+.leaflet-popup-content {
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+
+    color: var(--muted);
+}
+
+.leaflet-control-attribution {
+
+    background: rgba(13, 19, 27, 0.85) !important;
+
+    color: var(--muted) !important;
+
+    font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+
+    color: var(--accent) !important;
+}
+
+
+/* ============================================
+   PIED DE PAGE
+   ============================================ */
+
+.footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 16px 25px;
+
+    background: var(--panel);
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.footer-help {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-help svg {
+
+    width: 15px;
+    height: 15px;
+
+    color: var(--accent);
+}
+
+.footer-version {
+
+    color: var(--accent);
+
+    letter-spacing: 1px;
+}
+
+
+/* ============================================
+   RESPONSIVE - TABLETTES
+   ============================================ */
+
+@media (max-width: 1050px) {
+
+    .cockpit {
+
+        grid-template-columns: minmax(0, 1fr) 290px;
+
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .info-card {
+
+        padding: 15px;
+    }
+
+    .map-legend {
+
+        gap: 12px;
+    }
+}
+
+
+/* ============================================
+   RESPONSIVE - TÉLÉPHONES
+   ============================================ */
+
+@media (max-width: 760px) {
+
+    .cockpit {
+
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+
+        padding: 15px;
+    }
+
+    .brand h1 {
+
+        font-size: 22px;
+        letter-spacing: 4px;
+    }
+
+    .brand span {
+
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .system-status {
+
+        font-size: 9px;
+    }
+
+    .map-container,
+    #map {
+
+        min-height: 400px;
+    }
+
+    .sidebar {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar-title,
+    .risk-card {
+
+        grid-column: 1 / -1;
+    }
+
+    .footer {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .sidebar {
+
+        grid-template-columns: 1fr;
+    }
+
+    .panel-title h2 {
+
+        font-size: 13px;
+    }
+
+    .brand-icon {
+
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .status-dot {
+        animation: none;
+    }
+
+    .info-card {
+        transition: none;
+    }
 }

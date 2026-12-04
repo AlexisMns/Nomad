@@ -1,149 +1,325 @@
+
 // ============================================
-// NOMAD - Module de navigation cartographique
+// NOMAD - MODULE DE NAVIGATION CARTOGRAPHIQUE
 // ============================================
 
 
+// ============================================
+// 1. CONFIGURATION GÉNÉRALE
+// ============================================
+
+// Rayons des dangers en mètres
+const RAYON_TEMPETE = 800;
+const RAYON_EBOULEMENT = 500;
+
+// Niveau de zoom initial
+const ZOOM_INITIAL = 13;
+
+// Coordonnées géographiques fictives
+const explorateur = [-24.73, 15.32];
+const camp = [-24.75, 15.35];
+const tempete = [-24.71, 15.34];
+const eboulement = [-24.74, 15.31];
+
+// Points de passage alternatifs
+const pointPassageEst = [-24.73, 15.36];
+const pointPassageOuest = [-24.73, 15.29];
 
 
-// 1. INITIALISATION DE LA CARTE
+// ============================================
+// 2. INITIALISATION DE LA CARTE
+// ============================================
 
+const map = L.map("map").setView(
+    explorateur,
+    ZOOM_INITIAL
+);
 
-// Création de la carte dans le conteneur HTML "map"
-// Centrage sur le désert du Namib avec un zoom de 13
-const map = L.map('map').setView([-24.73, 15.32], 13);
-
-// Ajout du fond cartographique OpenStreetMap
-// Les paramètres z, x et y identifient les tuiles
-// nécessaires à l'affichage de la carte
+// Fond cartographique OpenStreetMap
 L.tileLayer(
-    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {
-        attribution: '&copy; OpenStreetMap contributors'
+        attribution: "&copy; OpenStreetMap contributors"
     }
 ).addTo(map);
 
 
+// ============================================
+// 3. CRÉATION DES MARQUEURS
+// ============================================
 
-// 2. COORDONNÉES GÉOGRAPHIQUES
+// Fonction générique de création d'un marqueur
+function creerMarqueur(position, couleur, rayon, message) {
 
+    return L.circleMarker(position, {
+        color: couleur,
+        fillColor: couleur,
+        fillOpacity: 0.8,
+        radius: rayon
+    })
+    .addTo(map)
+    .bindPopup(message);
+}
 
-// Position simulée de l'explorateur
-// Format : [latitude, longitude]
-const explorateur = [-24.73, 15.32];
+// Marqueur de l'explorateur
+const marqueurExplorateur = creerMarqueur(
+    explorateur,
+    "blue",
+    10,
+    "Position fictive de l'explorateur"
+);
 
-// Position simulée du camp de base
-const camp = [-24.75, 15.35];
-
-// Position simulée de la tempête de sable
-const tempete = [-24.71, 15.34];
-
-// Position simulée du risque d'éboulement
-const eboulement = [-24.74, 15.31];
-
-
-
-// 3. MARQUEUR DE L'EXPLORATEUR
-
-
-// Création et stockage du marqueur de l'explorateur
-const marqueurExplorateur = L.circleMarker(explorateur, {
-    color: "blue",
-    fillColor: "blue",
-    fillOpacity: 0.8,
-    radius: 10
-})
-.addTo(map)
-.bindPopup("Position de l'explorateur");
-
-
-// 4. MARQUEUR DU CAMP DE BASE
+// Marqueur du camp de base
+creerMarqueur(
+    camp,
+    "green",
+    12,
+    "Camp de base NOMAD"
+);
 
 
-// Création d'un marqueur circulaire vert
-L.circleMarker(camp, {
-    color: "green",
-    fillColor: "green",
-    fillOpacity: 0.8,
-    radius: 12          // Rayon en pixels
-})
-.addTo(map)
-.bindPopup("Camp de base NOMAD");
+// ============================================
+// 4. CRÉATION DES ZONES DANGEREUSES
+// ============================================
+
+// Fonction générique de création d'une zone
+function creerZoneDanger(position, couleur, rayon, opacite, message) {
+
+    return L.circle(position, {
+        color: couleur,
+        fillColor: couleur,
+        fillOpacity: opacite,
+        radius: rayon
+    })
+    .addTo(map)
+    .bindPopup(message);
+}
+
+// Zone de tempête de sable
+creerZoneDanger(
+    tempete,
+    "red",
+    RAYON_TEMPETE,
+    0.3,
+    "Danger : tempête de sable"
+);
+
+// Zone d'éboulement
+creerZoneDanger(
+    eboulement,
+    "orange",
+    RAYON_EBOULEMENT,
+    0.4,
+    "Danger : risque d'éboulement"
+);
 
 
+// ============================================
+// 5. AFFICHAGE DES INFORMATIONS
+// ============================================
 
-// 5. ZONE DANGEREUSE : TEMPÊTE DE SABLE
+// Affichage générique d'une distance
+function afficherDistance(destination, idElement, libelle) {
 
+    const position = marqueurExplorateur.getLatLng();
 
-// Création d'une zone géographique rouge
-// représentant une tempête de sable simulée
-L.circle(tempete, {
-    color: "red",
-    fillColor: "red",
-    fillOpacity: 0.3,
-    radius: 800         // Rayon en mètres
-})
-.addTo(map)
-.bindPopup("Danger : tempête de sable");
+    const distance = map.distance(position, destination) / 1000;
 
+    const element = document.getElementById(idElement);
 
+    if (idElement === "distanceCamp") {
 
-// 6. ZONE DANGEREUSE : ÉBOULEMENT
+        element.textContent = distance.toFixed(2) + " km";
 
+    } else {
 
-// Création d'une zone géographique orange
-// représentant un risque d'éboulement simulé
-L.circle(eboulement, {
-    color: "orange",
-    fillColor: "orange",
-    fillOpacity: 0.4,
-    radius: 500         // Rayon en mètres
-})
-.addTo(map)
-.bindPopup("Danger : risque d'éboulement");
+        element.textContent =
+            libelle + " : " + distance.toFixed(2) + " km";
+    }
+}
 
 
+// Affichage des coordonnées de l'explorateur
+function afficherCoordonnees() {
 
-// 7. CALCUL DE LA DISTANCE ENTRE L'EXPLORATEUR ET LA TEMPÊTE DE SABLE
+    const position = marqueurExplorateur.getLatLng();
 
-const distanceTempete = map.distance(marqueurExplorateur.getLatLng(), tempete);
-
-const distanceTempeteKm = distanceTempete / 1000;
-
-console.log("Distance de la tempête : " + distanceTempeteKm.toFixed(2) + " km");
-
-// 8. CALCUL DE LA DISTANCE ENTRE L'EXPLORATEUR ET LE CAMP DE BASE
-
-// Calcul de la distance jusqu'au camp
-const distanceCamp = map.distance(marqueurExplorateur.getLatLng(), camp);
-
-// Conversion en kilomètres
-const distanceCampKm = distanceCamp / 1000;
-
-// Affichage dans la console
-console.log("Distance du camp : " + distanceCampKm.toFixed(2) + " km");
-
-
-// 9. DÉTECTION DE L'ÉBOULEMENT
-
-// Calcul de la distance
-const distanceEboulement = map.distance(marqueurExplorateur.getLatLng(), eboulement);
-
-// Rayon de la zone dangereuse
-const rayonEboulement = 500;
-
-// Détection du danger
-if (distanceEboulement <= rayonEboulement) {
-    alert("DANGER : risque d'éboulement !");
-} else {
-    console.log("Hors de la zone d'éboulement.");
+    document.getElementById("coordonnees").textContent =
+        "Latitude : " + position.lat.toFixed(5) +
+        " | Longitude : " + position.lng.toFixed(5);
 }
 
 
 
-// 11. NAVIGATION VERS LE CAMP DE BASE
+function afficherEtat(element, message, danger) {
 
-// Création de la ligne entre l'explorateur et le camp
-const cheminRetour = L.polyline([marqueurExplorateur.getLatLng(), camp], {
+    element.textContent = message;
+
+    element.classList.toggle("status-danger", danger);
+
+    element.classList.toggle("status-safe", !danger);
+}
+
+
+// ============================================
+// 6. DÉTECTION DES DANGERS
+// ============================================
+
+
+function detecterDanger(
+    danger,
+    rayon,
+    idElement,
+    messageDanger,
+    messageSecurite
+) {
+
+    const position = marqueurExplorateur.getLatLng();
+
+    const distance = map.distance(position, danger);
+
+    const etat = document.getElementById(idElement);
+
+    if (distance <= rayon) {
+
+        afficherEtat(etat, messageDanger, true);
+
+    } else {
+
+        afficherEtat(etat, messageSecurite, false);
+    }
+}
+
+
+
+// ============================================
+// 7. ALGORITHME DE NAVIGATION
+// ============================================
+
+// Vérification d'un danger sur un segment
+function trajetTraverseDanger(depart, arrivee, danger, rayon) {
+
+    // Projection des coordonnées sans arrondi en pixels
+    const pointDepart = map.project(depart, ZOOM_INITIAL);
+    const pointArrivee = map.project(arrivee, ZOOM_INITIAL);
+    const pointDanger = map.project(danger, ZOOM_INITIAL);
+
+    // Recherche du point le plus proche du danger
+    const pointProche = L.LineUtil.closestPointOnSegment(
+        pointDanger,
+        pointDepart,
+        pointArrivee
+    );
+
+    // Conversion en coordonnées géographiques
+    const coordonneesProches = map.unproject(
+        pointProche,
+        ZOOM_INITIAL
+    );
+
+    // Distance minimale entre le trajet et le danger
+    const distance = map.distance(
+        coordonneesProches,
+        danger
+    );
+
+    return distance <= rayon;
+}
+
+
+// Vérification de l'ensemble des segments
+function trajetEstValide(trajet) {
+
+    for (let i = 0; i < trajet.length - 1; i++) {
+
+        const depart = trajet[i];
+        const arrivee = trajet[i + 1];
+
+        // Vérification de la tempête
+        if (
+            trajetTraverseDanger(
+                depart,
+                arrivee,
+                tempete,
+                RAYON_TEMPETE
+            )
+        ) {
+            return false;
+        }
+
+        // Vérification de l'éboulement
+        if (
+            trajetTraverseDanger(
+                depart,
+                arrivee,
+                eboulement,
+                RAYON_EBOULEMENT
+            )
+        ) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+
+// Calcul de la longueur totale d'un trajet en mètres
+function calculerLongueurTrajet(trajet) {
+
+    let distanceTotale = 0;
+
+    for (let i = 0; i < trajet.length - 1; i++) {
+
+        distanceTotale += map.distance(
+            trajet[i],
+            trajet[i + 1]
+        );
+    }
+
+    return distanceTotale;
+}
+
+
+// Sélection du trajet valide le plus court
+function choisirTrajet() {
+
+    const position = marqueurExplorateur.getLatLng();
+
+    // Liste des trajets candidats
+    const trajets = [
+        [position, camp],
+        [position, pointPassageEst, camp],
+        [position, pointPassageOuest, camp]
+    ];
+
+    let meilleurTrajet = [];
+    let meilleureDistance = Infinity;
+
+    for (const trajet of trajets) {
+
+        if (trajetEstValide(trajet)) {
+
+            const distance = calculerLongueurTrajet(trajet);
+
+            if (distance < meilleureDistance) {
+
+                meilleureDistance = distance;
+                meilleurTrajet = trajet;
+            }
+        }
+    }
+
+    return meilleurTrajet;
+}
+
+
+// ============================================
+// 8. AFFICHAGE DU TRAJET DE RETOUR
+// ============================================
+
+// Création d'une polyligne initialement vide
+const cheminRetour = L.polyline([], {
     color: "blue",
     weight: 4,
     opacity: 0.8,
@@ -151,41 +327,124 @@ const cheminRetour = L.polyline([marqueurExplorateur.getLatLng(), camp], {
 }).addTo(map);
 
 
-// 1. NAVIGATION VERS LE DANGER
+// Actualisation du trajet et de son état
 
-// Création de la ligne vers le danger
-const cheminDanger = L.polyline([marqueurExplorateur.getLatLng(), tempete], {
-    color: "red",
-    weight: 4,
-    opacity: 0.8,
-    dashArray: "5, 10"
-}).addTo(map);
+function actualiserTrajet() {
+
+    const trajet = choisirTrajet();
+
+    cheminRetour.setLatLngs(trajet);
+
+    const etat = document.getElementById("etatTrajet");
+
+    const longueur = document.getElementById("longueurTrajet");
+
+    if (trajet.length === 0) {
+
+        afficherEtat(
+            etat,
+            "Aucun trajet valide disponible",
+            true
+        );
+
+        longueur.textContent = "Indisponible";
+
+        return;
+    }
+
+    afficherEtat(
+        etat,
+        "Trajet disponible",
+        false
+    );
+
+    const distance = calculerLongueurTrajet(trajet) / 1000;
+
+    longueur.textContent = distance.toFixed(2) + " km";
+}
 
 
-// 10. SUIVI GPS EN TEMPS RÉEL
 
-navigator.geolocation.watchPosition(function(position) {
+// ============================================
+// DÉPLACEMENT DE L'EXPLORATEUR À LA SOURIS
+// ============================================
 
-    // Récupération des coordonnées GPS
-    const latitude = position.coords.latitude;
-    const longitude = position.coords.longitude;
+map.on("click", function (event) {
 
-    // Création de la nouvelle position
-    const nouvellePosition = [latitude, longitude];
+    const latitude = event.latlng.lat;
+    const longitude = event.latlng.lng;
 
-    // Actualisation du marqueur
-    marqueurExplorateur.setLatLng(nouvellePosition);
-
-    // Centrage de la carte sur l'explorateur
-    map.panTo(nouvellePosition);
-
-    // Actualisation du chemin vers le camp
-    cheminRetour.setLatLngs([nouvellePosition, camp]);
-
-}, function(erreur) {
-
-    // Gestion des erreurs de géolocalisation
-    console.log("Erreur GPS :", erreur.message);
-
+    deplacerExplorateur(latitude, longitude);
 });
 
+
+// ============================================
+// 9. ACTUALISATION GÉNÉRALE DE L'INTERFACE
+// ============================================
+
+function actualiserInterface() {
+
+    afficherCoordonnees();
+
+    afficherDistance(
+        camp,
+        "distanceCamp",
+        "Distance du camp"
+    );
+
+    afficherDistance(
+        tempete,
+        "distanceTempete",
+        "Distance de la tempête"
+    );
+
+    afficherDistance(
+        eboulement,
+        "distanceEboulement",
+        "Distance de l'éboulement"
+    );
+
+    detecterDanger(
+        tempete,
+        RAYON_TEMPETE,
+        "etatTempete",
+        "DANGER : tempête de sable !",
+        "Hors de la zone de tempête."
+    );
+
+    detecterDanger(
+        eboulement,
+        RAYON_EBOULEMENT,
+        "etatEboulement",
+        "DANGER : risque d'éboulement !",
+        "Hors de la zone d'éboulement."
+    );
+
+    actualiserTrajet();
+}
+
+
+// ============================================
+// 10. DÉPLACEMENT FICTIF DE L'EXPLORATEUR
+// ============================================
+
+function deplacerExplorateur(latitude, longitude) {
+
+    const nouvellePosition = [latitude, longitude];
+
+    // Déplacement du marqueur
+    marqueurExplorateur.setLatLng(nouvellePosition);
+
+    // Recentrage de la carte
+    map.panTo(nouvellePosition);
+
+    // Actualisation de toutes les informations
+    actualiserInterface();
+}
+
+
+// ============================================
+// 11. DÉMARRAGE DU MODULE NOMAD
+// ============================================
+
+actualiserInterface();

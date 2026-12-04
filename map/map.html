@@ -1,40 +1,271 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
-    <!-- Encodage des caractères -->
+
     <meta charset="UTF-8">
 
-    <!-- Adaptation de la page aux différents écrans -->
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <!-- Titre de la page -->
-    <title>NOMAD - Carte</title>
+    <title>NOMAD | Navigation</title>
 
-    <!-- Importation des styles de Leaflet -->
+    <link rel="icon" href="data:,">
+
+    <!-- Leaflet -->
     <link rel="stylesheet"
           href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-    <!-- Importation de notre fichier CSS -->
+    <!-- Icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS NOMAD -->
     <link rel="stylesheet" href="map.css">
+
 </head>
 
 <body>
 
-    <!-- Titre de la rubrique navigation -->
-    <h1>NOMAD - Navigation</h1>
+    <!-- EN-TÊTE -->
 
-    <!-- Conteneur dans lequel la carte sera affichée -->
-    <div id="map"></div>
+    <header class="topbar">
 
-    <!-- Importation de la bibliothèque Leaflet -->
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i data-lucide="compass"></i>
+            </div>
+
+            <div>
+                <h1>NOMAD</h1>
+                <span>EXPEDITION SYSTEM — NAMIB</span>
+            </div>
+
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTÈME ACTIF
+        </div>
+
+    </header>
+
+
+    <!-- COCKPIT PRINCIPAL -->
+
+    <main class="cockpit">
+
+        <!-- SECTION CARTE -->
+
+        <section class="map-panel">
+
+            <div class="panel-header">
+
+                <div class="panel-title">
+                    <i data-lucide="map"></i>
+                    <h2>Navigation tactique</h2>
+                </div>
+
+                <span class="simulation-label">
+                    SIMULATION
+                </span>
+
+            </div>
+
+            <div class="map-container">
+
+                <div id="map"></div>
+
+            </div>
+
+            <!-- LÉGENDE -->
+
+            <div class="map-legend">
+
+                <div class="legend-item">
+                    <span class="legend-dot explorer"></span>
+                    Explorateur
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot camp"></span>
+                    Camp de base
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot storm"></span>
+                    Tempête
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot rockslide"></span>
+                    Éboulement
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-route"></span>
+                    Itinéraire
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PANNEAU LATÉRAL -->
+
+        <aside id="infosNavigation" class="sidebar">
+
+            <div class="sidebar-title">
+                <i data-lucide="activity"></i>
+                <h2>Données de navigation</h2>
+            </div>
+
+
+            <!-- POSITION -->
+
+            <section class="info-card">
+
+                <div class="card-title">
+                    <i data-lucide="locate-fixed"></i>
+                    POSITION ACTUELLE
+                </div>
+
+                <p id="coordonnees"
+                   class="coordinates">
+                </p>
+
+                <span class="card-description">
+                    Position fictive de l'explorateur
+                </span>
+
+            </section>
+
+
+            <!-- DISTANCE DU CAMP -->
+
+            <section class="info-card">
+
+                <div class="card-title">
+                    <i data-lucide="tent"></i>
+                    CAMP DE BASE
+                </div>
+
+                <p id="distanceCamp"
+                   class="metric">
+                </p>
+
+                <span class="card-description">
+                    Distance à vol d'oiseau
+                </span>
+
+            </section>
+
+
+            <!-- ITINÉRAIRE -->
+
+            <section class="info-card">
+
+                <div class="card-title">
+                    <i data-lucide="route"></i>
+                    ITINÉRAIRE DE RETOUR
+                </div>
+
+                <p id="longueurTrajet"
+                   class="metric">
+                </p>
+
+                <p id="etatTrajet"
+                   class="navigation-status">
+                </p>
+
+            </section>
+
+
+            <!-- SURVEILLANCE DES DANGERS -->
+
+            <section class="info-card risk-card">
+
+                <div class="card-title">
+                    <i data-lucide="shield-alert"></i>
+                    SURVEILLANCE DES RISQUES
+                </div>
+
+                <!-- Tempête -->
+
+                <div class="risk-item">
+
+                    <div class="risk-title">
+                        <i data-lucide="wind"></i>
+                        Tempête de sable
+                    </div>
+
+                    <p id="distanceTempete"
+                       class="risk-distance">
+                    </p>
+
+                    <p id="etatTempete"
+                       class="navigation-status">
+                    </p>
+
+                </div>
+
+                <!-- Éboulement -->
+
+                <!-- Éboulement -->
+
+<div class="risk-item">
+
+    <div class="risk-title">
+        <i data-lucide="mountain"></i>
+        Éboulement
+    </div>
+
+    <p id="distanceEboulement" class="risk-distance"></p>
+
+    <p id="etatEboulement" class="navigation-status"></p>
+
+</div>
+
+            </section>
+
+        </aside>
+
+    </main>
+
+
+    <!-- PIED DE PAGE -->
+
+    <footer class="footer">
+
+        <div class="footer-help">
+
+            <i data-lucide="mouse-pointer-2"></i>
+
+            Cliquez sur la carte pour déplacer l'explorateur.
+
+        </div>
+
+        <div class="footer-version">
+            NOMAD v1.0 — NUIT DE L'INFO
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- Importation de notre fichier JavaScript -->
     <script src="map.js"></script>
 
-    <p id="distance"></p>
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
 
 </body>
+
 </html>
