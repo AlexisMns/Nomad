@@ -1,8 +1,4 @@
-// =====================================================
-//  SERVEUR MCP NOMAD (version de test)
-//  À remplacer par le vrai serveur de l'équipe MCP.
-//  Contrat : stdio, lit data.json à la racine, expose des outils.
-// =====================================================
+
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import fs from 'node:fs';

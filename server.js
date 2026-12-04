@@ -13,7 +13,7 @@ const ia = new OpenAI({
     timeout: 30000,    // abandonne au bout de 30 secondes au lieu de 10 minutes
 });
 
-// On lance le serveur MCP de tes collègues et on récupère ses outils
+
 const mcp = new Client({ name: 'nomad-back', version: '1.0.0' });
 await mcp.connect(new StdioClientTransport({ command: 'node', args: ['mcp/mcp-server.js'] }));
 const { tools } = await mcp.listTools();
@@ -50,7 +50,7 @@ const server = http.createServer(async (req, res) => {
         const texte = fs.readFileSync('data.json', 'utf8');   // 1. lire le fichier (texte)
         const data = JSON.parse(texte);                       // 2. texte vers objet JS
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify(data.equipment));              // 3. objet vers texte, on n'envoie que le matériel
+        res.end(JSON.stringify(data.equipment));              // 3. objet vers texte
         return;       
     }
         if (req.url === '/api/trips') {
@@ -68,7 +68,7 @@ const server = http.createServer(async (req, res) => {
     }
         if (req.url === '/api/chat' && req.method === 'POST') {
                 try {
-            // 1. lire ce que le front envoie : { messages: [...] }
+            // 1. lire envoie du front
             let body = '';
             for await (const morceau of req) body += morceau;
             const messages = [
@@ -76,7 +76,7 @@ const server = http.createServer(async (req, res) => {
                 ...JSON.parse(body).messages,
             ];
 
-            // 2. boucle : l'IA peut demander des outils avant de répondre
+            // 2
             while (true) {
                 const modeles = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.7-flash'];
                 let reponse;
@@ -88,7 +88,7 @@ const server = http.createServer(async (req, res) => {
                         reasoning_effort: 'low',
                         ...(outils.length > 0 ? { tools: outils } : {}),
                     });
-                        break; // ça a marché → on sort de la boucle
+                        break; //on sort de la boucle
                     } catch (err) {
                         if (err.status && err.status !== 503 && err.status !== 429) throw err;
                         console.warn(`⚠️ ${modele} surchargé, on essaie le suivant`);
@@ -98,14 +98,14 @@ const server = http.createServer(async (req, res) => {
                 const msg = reponse.choices[0].message;
                 messages.push(msg);
 
-                // l'IA a fini → on renvoie sa réponse au front
+                
                 if (!msg.tool_calls || msg.tool_calls.length === 0) {
                     res.writeHead(200, { 'Content-Type': 'application/json' });
                     res.end(JSON.stringify({ reply: msg.content }));
                     return;
                 }
 
-                // l'IA veut des outils → on les appelle via le MCP
+            
                 for (const appel of msg.tool_calls) {
                     const args = JSON.parse(appel.function.arguments || '{}');
                     const r = await mcp.callTool({ name: appel.function.name, arguments: args });
