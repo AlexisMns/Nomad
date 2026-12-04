@@ -5,109 +5,364 @@
     "nom": "Martin",
     "age": 31,
     "groupeSanguin": "O+",
-    "allergies": ["pénicilline"],
-    "mission": "Traversée du glacier Vatnajökull",
-    "jourMission": 4,
-    "dureeMission": 12,
+    "allergies": [
+      "pénicilline"
+    ],
+    "mission": "Traversée du désert du Namib, de Sesriem à Sandwich Harbour",
+    "jourMission": 5,
+    "dureeMission": 14,
     "position": {
-      "lat": 64.4167,
-      "lon": -16.8,
-      "altitude": 1420,
-      "lieu": "Plateau central du Vatnajökull, Islande",
-      "derniereMaj": "2026-12-04T09:30:00+00:00"
+      "lat": -24.7312,
+      "lon": 15.4135,
+      "altitude": 420,
+      "lieu": "Erg de Sossusvlei, désert du Namib, Namibie",
+      "derniereMaj": "2026-12-04T13:30:00+00:00"
     }
   },
-
   "vitals": {
-    "rythmeCardiaque": 78,
-    "spo2": 97,
-    "temperature": 36.8,
-    "tensionSystolique": 122,
-    "tensionDiastolique": 79,
-    "frequenceRespiratoire": 16,
-    "hydratation": 72,
-    "fatigue": 35,
-    "derniereMaj": "2026-12-04T09:30:00+00:00"
+    "rythmeCardiaque": 96,
+    "spo2": 98,
+    "temperature": 37.4,
+    "tensionSystolique": 118,
+    "tensionDiastolique": 76,
+    "frequenceRespiratoire": 19,
+    "hydratation": 58,
+    "fatigue": 55,
+    "derniereMaj": "2026-12-04T13:30:00+00:00"
   },
-
+  "membres": {
+    "tete": {
+      "nom": "Tête",
+      "temperature": 37.8,
+      "note": "Forte exposition au soleil, risque d'insolation"
+    },
+    "torse": {
+      "nom": "Torse",
+      "temperature": 37.4,
+      "note": "Effort soutenu dans le sable"
+    },
+    "brasGauche": {
+      "nom": "Bras gauche",
+      "temperature": 36.2,
+      "note": "Protégé par la manche"
+    },
+    "brasDroit": {
+      "nom": "Bras droit",
+      "temperature": 36.4,
+      "note": "Protégé par la manche"
+    },
+    "jambeGauche": {
+      "nom": "Jambe gauche",
+      "temperature": 36.9,
+      "note": "Sollicitation musculaire forte (montée de dune)"
+    },
+    "jambeDroite": {
+      "nom": "Jambe droite",
+      "temperature": 37.6,
+      "note": "Échauffement, ampoule signalée au talon"
+    }
+  },
   "seuils": {
-    "rythmeCardiaque": { "min": 50, "max": 120, "unite": "bpm" },
-    "spo2": { "min": 92, "unite": "%" },
-    "temperature": { "min": 35.5, "max": 38.0, "unite": "°C" },
-    "tensionSystolique": { "min": 90, "max": 140, "unite": "mmHg" },
-    "frequenceRespiratoire": { "min": 12, "max": 24, "unite": "/min" },
-    "hydratation": { "min": 50, "unite": "%" },
-    "fatigue": { "max": 80, "unite": "%" }
+    "rythmeCardiaque": {
+      "min": 50,
+      "max": 120,
+      "unite": "bpm"
+    },
+    "spo2": {
+      "min": 92,
+      "unite": "%"
+    },
+    "temperature": {
+      "min": 35.5,
+      "max": 38.0,
+      "unite": "°C"
+    },
+    "tensionSystolique": {
+      "min": 90,
+      "max": 140,
+      "unite": "mmHg"
+    },
+    "frequenceRespiratoire": {
+      "min": 12,
+      "max": 24,
+      "unite": "/min"
+    },
+    "hydratation": {
+      "min": 50,
+      "unite": "%"
+    },
+    "fatigue": {
+      "max": 80,
+      "unite": "%"
+    },
+    "membres": {
+      "vigilance": 35.0,
+      "froid": 33.0,
+      "critique": 32.0,
+      "chaleurVigilance": 37.5,
+      "chaleurCritique": 39.0,
+      "unite": "°C"
+    }
   },
-
   "historiqueVitals": [
-    { "heure": "2026-12-04T04:30:00+00:00", "rythmeCardiaque": 62, "spo2": 98, "temperature": 36.5 },
-    { "heure": "2026-12-04T05:30:00+00:00", "rythmeCardiaque": 65, "spo2": 98, "temperature": 36.6 },
-    { "heure": "2026-12-04T06:30:00+00:00", "rythmeCardiaque": 88, "spo2": 97, "temperature": 36.9 },
-    { "heure": "2026-12-04T07:30:00+00:00", "rythmeCardiaque": 94, "spo2": 96, "temperature": 37.1 },
-    { "heure": "2026-12-04T08:30:00+00:00", "rythmeCardiaque": 85, "spo2": 96, "temperature": 36.9 },
-    { "heure": "2026-12-04T09:30:00+00:00", "rythmeCardiaque": 78, "spo2": 97, "temperature": 36.8 }
+    {
+      "heure": "2026-12-04T08:30:00+00:00",
+      "rythmeCardiaque": 68,
+      "spo2": 98,
+      "temperature": 36.7
+    },
+    {
+      "heure": "2026-12-04T09:30:00+00:00",
+      "rythmeCardiaque": 84,
+      "spo2": 98,
+      "temperature": 36.9
+    },
+    {
+      "heure": "2026-12-04T10:30:00+00:00",
+      "rythmeCardiaque": 92,
+      "spo2": 98,
+      "temperature": 37.1
+    },
+    {
+      "heure": "2026-12-04T11:30:00+00:00",
+      "rythmeCardiaque": 101,
+      "spo2": 97,
+      "temperature": 37.3
+    },
+    {
+      "heure": "2026-12-04T12:30:00+00:00",
+      "rythmeCardiaque": 88,
+      "spo2": 98,
+      "temperature": 37.2
+    },
+    {
+      "heure": "2026-12-04T13:30:00+00:00",
+      "rythmeCardiaque": 96,
+      "spo2": 98,
+      "temperature": 37.4
+    }
   ],
-
+  "environnement": {
+    "meteo": "Ciel clair",
+    "temperatureExt": 39,
+    "ressenti": 42,
+    "vent": 24,
+    "rafales": 41,
+    "directionVent": "S-SO",
+    "visibilite": 6000,
+    "pression": 972,
+    "indiceUV": 11,
+    "derniereMaj": "2026-12-04T13:30:00+00:00"
+  },
   "equipment": [
-    { "id": 1, "nom": "Oxygène", "categorie": "survie", "niveau": 82, "max": 100, "unite": "%", "seuilAlerte": 25, "etat": "ok" },
-    { "id": 2, "nom": "Batterie tablette", "categorie": "énergie", "niveau": 45, "max": 100, "unite": "%", "seuilAlerte": 20, "etat": "ok" },
-    { "id": 3, "nom": "Batterie de secours", "categorie": "énergie", "niveau": 90, "max": 100, "unite": "%", "seuilAlerte": 20, "etat": "ok" },
-    { "id": 4, "nom": "Eau", "categorie": "survie", "niveau": 2.5, "max": 4, "unite": "L", "seuilAlerte": 1, "etat": "ok" },
-    { "id": 5, "nom": "Rations alimentaires", "categorie": "survie", "niveau": 9, "max": 15, "unite": "repas", "seuilAlerte": 3, "etat": "ok" },
-    { "id": 6, "nom": "Carburant réchaud", "categorie": "survie", "niveau": 0.4, "max": 1, "unite": "L", "seuilAlerte": 0.2, "etat": "ok" },
-    { "id": 7, "nom": "Balise GPS", "categorie": "communication", "niveau": 100, "max": 100, "unite": "%", "seuilAlerte": 20, "etat": "ok" },
-    { "id": 8, "nom": "Trousse de secours", "categorie": "médical", "niveau": 1, "max": 1, "unite": "kit", "seuilAlerte": 0, "etat": "complète" },
-    { "id": 9, "nom": "Crampons", "categorie": "matériel", "niveau": 1, "max": 1, "unite": "paire", "seuilAlerte": 0, "etat": "usure légère" },
-    { "id": 10, "nom": "Tente", "categorie": "matériel", "niveau": 1, "max": 1, "unite": "unité", "seuilAlerte": 0, "etat": "ok" }
-  ],
-
-  "trips": [
     {
       "id": 1,
-      "nom": "Étape 4 : traversée du plateau",
-      "depart": { "nom": "Camp 3", "lat": 64.3833, "lon": -16.95 },
-      "destination": { "nom": "Camp 4", "lat": 64.47, "lon": -16.55 },
-      "date": "2026-12-04",
-      "distanceKm": 19,
-      "dureeEstimeeH": 7,
-      "denivelePositif": 310,
-      "difficulte": "difficile",
-      "statut": "en cours",
-      "progression": 35
+      "nom": "Eau",
+      "categorie": "survie",
+      "niveau": 4.5,
+      "max": 8,
+      "unite": "L",
+      "seuilAlerte": 2,
+      "etat": "ok"
     },
     {
       "id": 2,
-      "nom": "Étape 5 : descente vers le refuge",
-      "depart": { "nom": "Camp 4", "lat": 64.47, "lon": -16.55 },
-      "destination": { "nom": "Refuge Kverkfjöll", "lat": 64.6667, "lon": -16.6833 },
+      "nom": "Sachets d'électrolytes",
+      "categorie": "survie",
+      "niveau": 7,
+      "max": 14,
+      "unite": "sachets",
+      "seuilAlerte": 3,
+      "etat": "ok"
+    },
+    {
+      "id": 3,
+      "nom": "Rations alimentaires",
+      "categorie": "survie",
+      "niveau": 16,
+      "max": 28,
+      "unite": "repas",
+      "seuilAlerte": 4,
+      "etat": "ok"
+    },
+    {
+      "id": 4,
+      "nom": "Crème solaire",
+      "categorie": "survie",
+      "niveau": 35,
+      "max": 100,
+      "unite": "%",
+      "seuilAlerte": 15,
+      "etat": "ok"
+    },
+    {
+      "id": 5,
+      "nom": "Batterie tablette",
+      "categorie": "énergie",
+      "niveau": 45,
+      "max": 100,
+      "unite": "%",
+      "seuilAlerte": 20,
+      "etat": "ok"
+    },
+    {
+      "id": 6,
+      "nom": "Batterie combinaison",
+      "categorie": "énergie",
+      "niveau": 74,
+      "max": 100,
+      "unite": "%",
+      "seuilAlerte": 20,
+      "etat": "ok"
+    },
+    {
+      "id": 7,
+      "nom": "Panneau solaire portable",
+      "categorie": "énergie",
+      "niveau": 85,
+      "max": 100,
+      "unite": "%",
+      "seuilAlerte": 20,
+      "etat": "ok"
+    },
+    {
+      "id": 8,
+      "nom": "Balise GPS",
+      "categorie": "communication",
+      "niveau": 100,
+      "max": 100,
+      "unite": "%",
+      "seuilAlerte": 20,
+      "etat": "ok"
+    },
+    {
+      "id": 9,
+      "nom": "Trousse de secours",
+      "categorie": "médical",
+      "niveau": 1,
+      "max": 1,
+      "unite": "kit",
+      "seuilAlerte": 0,
+      "etat": "complète"
+    },
+    {
+      "id": 10,
+      "nom": "Masque et lunettes anti-sable",
+      "categorie": "matériel",
+      "niveau": 1,
+      "max": 1,
+      "unite": "paire",
+      "seuilAlerte": 0,
+      "etat": "ok"
+    },
+    {
+      "id": 11,
+      "nom": "Tente",
+      "categorie": "matériel",
+      "niveau": 1,
+      "max": 1,
+      "unite": "unité",
+      "seuilAlerte": 0,
+      "etat": "ok"
+    }
+  ],
+  "trips": [
+    {
+      "id": 1,
+      "nom": "Étape 4 : vers Sossusvlei",
+      "depart": {
+        "nom": "Camp Dune 45",
+        "lat": -24.733,
+        "lon": 15.47
+      },
+      "destination": {
+        "nom": "Sossusvlei",
+        "lat": -24.729,
+        "lon": 15.342
+      },
+      "date": "2026-12-04",
+      "distanceKm": 13,
+      "dureeEstimeeH": 5,
+      "denivelePositif": 180,
+      "difficulte": "difficile",
+      "statut": "en cours",
+      "progression": 44
+    },
+    {
+      "id": 2,
+      "nom": "Étape 5 : traversée des dunes du nord",
+      "depart": {
+        "nom": "Sossusvlei",
+        "lat": -24.729,
+        "lon": 15.342
+      },
+      "destination": {
+        "nom": "Camp des dunes",
+        "lat": -24.4,
+        "lon": 15.05
+      },
       "date": "2026-12-05",
-      "distanceKm": 24,
-      "dureeEstimeeH": 8,
-      "denivelePositif": 120,
-      "difficulte": "moyenne",
+      "distanceKm": 47,
+      "dureeEstimeeH": 11,
+      "denivelePositif": 640,
+      "difficulte": "très difficile",
       "statut": "prévu",
       "progression": 0
     },
     {
       "id": 3,
-      "nom": "Étape 3 : montée sur le glacier",
-      "depart": { "nom": "Camp 2", "lat": 64.3, "lon": -16.7 },
-      "destination": { "nom": "Camp 3", "lat": 64.3833, "lon": -16.95 },
+      "nom": "Étape 3 : Sesriem → Dune 45",
+      "depart": {
+        "nom": "Sesriem",
+        "lat": -24.487,
+        "lon": 15.801
+      },
+      "destination": {
+        "nom": "Camp Dune 45",
+        "lat": -24.733,
+        "lon": 15.47
+      },
       "date": "2026-12-03",
-      "distanceKm": 16,
-      "dureeEstimeeH": 6,
-      "denivelePositif": 650,
-      "difficulte": "difficile",
+      "distanceKm": 43,
+      "dureeEstimeeH": 10,
+      "denivelePositif": 220,
+      "difficulte": "moyenne",
       "statut": "terminé",
       "progression": 100
     }
   ],
-
   "suivi": [
-    { "heure": "2026-12-04T06:30:00+00:00", "lat": 64.3833, "lon": -16.95, "altitude": 1380, "note": "Départ du camp 3" },
-    { "heure": "2026-12-04T07:30:00+00:00", "lat": 64.392, "lon": -16.91, "altitude": 1405 },
-    { "heure": "2026-12-04T08:30:00+00:00", "lat": 64.405, "lon": -16.86, "altitude": 1415, "note": "Pause, crevasse contournée" },
-    { "heure": "2026-12-04T09:30:00+00:00", "lat": 64.4167, "lon": -16.8, "altitude": 1420 }
-  ]
+    {
+      "heure": "2026-12-04T08:30:00+00:00",
+      "lat": -24.733,
+      "lon": 15.47,
+      "altitude": 380,
+      "note": "Départ du camp Dune 45"
+    },
+    {
+      "heure": "2026-12-04T10:30:00+00:00",
+      "lat": -24.7324,
+      "lon": 15.4514,
+      "altitude": 455,
+      "note": "Passage d'une crête de dune"
+    },
+    {
+      "heure": "2026-12-04T12:30:00+00:00",
+      "lat": -24.7318,
+      "lon": 15.4327,
+      "altitude": 430,
+      "note": "Pause à l'ombre, 1 L bu"
+    },
+    {
+      "heure": "2026-12-04T13:30:00+00:00",
+      "lat": -24.7312,
+      "lon": 15.4135,
+      "altitude": 420
+    }
+  ],
+  "systeme": {
+    "signalDbm": -91,
+    "liaison": "satellite",
+    "intervalleSynchroS": 15
+  }
 }

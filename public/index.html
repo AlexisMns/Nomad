@@ -1,12 +1,405 @@
 <!DOCTYPE html>
-<html lang="en">
-    <link rel="stylesheet" href="style.css">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#23422A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Nomad · Suivi explorateur</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'vital-normal': '#2E7D4F', 'on-vital-normal': '#FFFFFF', 'vital-normal-container': '#DCF2E4', 'on-vital-normal-container': '#144729',
+            'vital-caution': '#B4690E', 'on-vital-caution': '#101010', 'vital-caution-container': '#FEF0D6', 'on-vital-caution-container': '#5C3300',
+            'vital-critical': '#BA1A1A', 'on-vital-critical': '#FFFFFF', 'vital-critical-container': '#FFDAD6', 'on-vital-critical-container': '#93000A',
+            'vital-cold': '#1E607A', 'on-vital-cold': '#FFFFFF', 'vital-cold-container': '#DCEEF5', 'on-vital-cold-container': '#0E3A4D',
+            'light-primary': '#23422A', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#3A5A40',
+            'light-secondary': '#8A5100', 'light-secondary-container': '#FDA94A',
+            'light-surface': '#FAF9F5', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F4F4EF',
+            'light-surface-container': '#EEEEEA', 'light-surface-container-high': '#E8E8E4',
+            'light-on-surface': '#1A1C1A', 'light-on-surface-variant': '#424842',
+            'light-outline': '#727971', 'light-outline-variant': '#C2C8BF',
+          },
+          borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '12px', 'gutter-lg': '16px', 'gutter-xl': '24px', 'section': '32px' },
+          fontFamily: {
+            'headline': ['"Sora"', 'sans-serif'], 'title': ['"Sora"', 'sans-serif'],
+            'body': ['"Work Sans"', 'sans-serif'], 'label': ['"Work Sans"', 'sans-serif'], 'metric': ['"Fira Code"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+            'title-sm': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'metric-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'metric-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Work+Sans:wght@400;600&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-    <h1>TEST NOMAD</h1>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col p-gutter-lg gap-gutter-lg max-w-6xl mx-auto">
+
+    <!-- ===== En-tête ===== -->
+    <header class="flex items-center justify-between gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-lg py-gutter-md shadow-sm">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">explore</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-headline-md truncate">Nomad · <span id="h-explorer-id">—</span></h1>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="h-link-dot" class="inline-block w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+            <span id="h-link-text" class="font-body text-body-sm text-light-on-surface-variant">Connexion…</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <button id="h-alerts" type="button" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full font-label text-label-sm bg-light-surface-container-low text-light-on-surface-variant">
+          <span id="h-alerts-dot" class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+          <span id="h-alerts-text">—</span>
+        </button>
+        <button id="burger-menu-btn" type="button" aria-label="Ouvrir le menu" aria-controls="nav-drawer" aria-expanded="false"
+          class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low transition-colors">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== VUE : Tableau de bord ===== -->
+    <main id="view-dashboard" data-view class="grid grid-cols-1 md:grid-cols-[1fr_1.25fr_1fr] gap-gutter-md items-start">
+
+      <!-- Colonne gauche : explorateur -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-title text-title-sm">Explorateur</h2>
+          <span id="d-explorer-name" class="font-label text-label-sm text-light-on-surface-variant">—</span>
+        </div>
+        <div id="d-vitals" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- Colonne centrale : schéma corporel -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-title text-title-sm">Signes vitaux</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Touchez une zone</span>
+        </div>
+        <article class="card flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-center py-gutter-xs">
+            <svg viewBox="0 0 260 360" class="w-full max-w-[260px] h-auto" role="img" aria-label="Schéma corporel de l'explorateur">
+              <g data-limb="tete" class="limb-zone" tabindex="0" role="button" aria-label="Tête">
+                <circle cx="130" cy="40" r="26" class="limb-shape" stroke-width="2"></circle>
+                <text x="130" y="44" text-anchor="middle" class="limb-text font-metric text-label-sm"></text>
+              </g>
+              <rect x="120" y="66" width="20" height="12" rx="4" fill="#E8E8E4" stroke="#727971" stroke-width="1.5"></rect>
+              <g data-limb="torse" class="limb-zone" tabindex="0" role="button" aria-label="Torse">
+                <path d="M90 82 C90 76, 170 76, 170 82 L162 178 C162 184, 98 184, 98 178 Z" class="limb-shape" stroke-width="2"></path>
+                <text x="130" y="128" text-anchor="middle" class="limb-text font-metric text-label-sm"></text>
+                <text x="130" y="146" text-anchor="middle" class="limb-text2 font-label text-label-sm"></text>
+              </g>
+              <g data-limb="brasGauche" class="limb-zone" tabindex="0" role="button" aria-label="Bras gauche">
+                <path d="M174 84 C190 84, 200 94, 206 118 L220 178 C222 190, 198 194, 192 182 L178 124 L170 104 Z" class="limb-shape" stroke-width="2"></path>
+                <text x="197" y="148" text-anchor="middle" class="limb-text font-metric text-label-sm"></text>
+              </g>
+              <g data-limb="brasDroit" class="limb-zone" tabindex="0" role="button" aria-label="Bras droit">
+                <path d="M86 84 C70 84, 60 94, 54 118 L40 178 C38 190, 62 194, 68 182 L82 124 L90 104 Z" class="limb-shape" stroke-width="2"></path>
+                <text x="63" y="148" text-anchor="middle" class="limb-text font-metric text-label-sm"></text>
+              </g>
+              <g data-limb="jambeGauche" class="limb-zone" tabindex="0" role="button" aria-label="Jambe gauche">
+                <path d="M134 188 L166 188 L176 274 L180 338 C180 348, 148 348, 146 338 L140 272 L134 216 Z" class="limb-shape" stroke-width="2"></path>
+                <text x="157" y="274" text-anchor="middle" class="limb-text font-metric text-label-sm"></text>
+              </g>
+              <g data-limb="jambeDroite" class="limb-zone" tabindex="0" role="button" aria-label="Jambe droite">
+                <path d="M126 188 L94 188 L84 274 L80 338 C80 348, 112 348, 114 338 L120 272 L126 216 Z" class="limb-shape" stroke-width="2"></path>
+                <text x="103" y="274" text-anchor="middle" class="limb-text font-metric text-label-sm"></text>
+              </g>
+            </svg>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-xs">
+            <span class="badge bg-vital-normal-container text-on-vital-normal-container"><span class="w-2 h-2 rounded-full bg-vital-normal"></span>Nominal</span>
+            <span class="badge bg-vital-caution-container text-on-vital-caution-container"><span class="w-2 h-2 rounded-full bg-vital-caution"></span>Vigilance / chaleur</span>
+            <span class="badge bg-vital-cold-container text-on-vital-cold-container"><span class="w-2 h-2 rounded-full bg-vital-cold"></span>Froid</span>
+            <span class="badge bg-vital-critical-container text-on-vital-critical-container"><span class="w-2 h-2 rounded-full bg-vital-critical"></span>Critique</span>
+          </div>
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="limb-name" class="font-title text-title-sm">—</span>
+              <span id="limb-badge" class="badge">—</span>
+            </div>
+            <span id="limb-temp" class="font-metric text-metric-md tabular-nums">—</span>
+            <span id="limb-note" class="font-body text-body-sm text-light-on-surface-variant">—</span>
+            <button id="limb-ask" type="button" class="self-start mt-gutter-xs inline-flex items-center gap-gutter-xs text-light-primary font-label text-label-lg hover:underline">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">smart_toy</span>Demander à l'assistant
+            </button>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Pouls · 6 dernières heures</span>
+              <span id="hist-range" class="font-metric text-label-sm text-light-on-surface-variant tabular-nums"></span>
+            </div>
+            <svg id="hist-chart" viewBox="0 0 300 60" class="w-full h-16" preserveAspectRatio="none" aria-label="Évolution du pouls"></svg>
+          </div>
+        </article>
+      </section>
+
+      <!-- Colonne droite : environnement -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-title text-title-sm">Externe</h2>
+          <span id="w-source" class="font-label text-label-sm text-light-on-surface-variant">—</span>
+        </div>
+        <article class="card flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span id="w-icon" class="material-symbols-outlined text-title-sm text-vital-cold" aria-hidden="true">cloud</span>
+              <h3 class="font-label text-label-lg">Météo</h3>
+            </div>
+            <span id="w-visi" class="font-label text-label-sm text-light-on-surface-variant"></span>
+          </header>
+          <p id="w-label" class="font-headline text-headline-md">—</p>
+        </article>
+        <article class="card flex flex-col gap-gutter-sm">
+          <header class="flex items-center gap-gutter-xs">
+            <span id="w-temp-icon" class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">thermostat</span>
+            <h3 class="font-label text-label-lg">Temp. ext.</h3>
+          </header>
+          <p id="w-temp" class="font-metric text-metric-lg tabular-nums">—</p>
+          <span id="w-feel" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"></span>
+        </article>
+        <article class="card flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-sm text-light-secondary" aria-hidden="true">air</span>
+              <h3 class="font-label text-label-lg">Vent</h3>
+            </div>
+            <span id="w-dir" class="font-label text-label-sm text-light-on-surface-variant"></span>
+          </header>
+          <p id="w-wind" class="font-metric text-metric-lg tabular-nums">—</p>
+          <span id="w-gust" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"></span>
+        </article>
+        <article class="card flex flex-col gap-gutter-sm">
+          <header class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">landscape</span>
+            <h3 class="font-label text-label-lg">Relief</h3>
+          </header>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="tile"><span class="tile-label">Altitude</span><span id="w-alt" class="font-metric text-metric-md tabular-nums">—</span></div>
+            <div class="tile"><span class="tile-label">Pression</span><span id="w-press" class="font-metric text-metric-md tabular-nums">—</span></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- ===== VUE : Assistant IA ===== -->
+    <main id="view-assistant" data-view class="hidden grid grid-cols-1 md:grid-cols-[1.6fr_1fr] gap-gutter-md items-start flex-1">
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-title text-title-sm">Assistant IA d'expédition</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Connecté aux capteurs (MCP)</span>
+        </div>
+        <article class="card flex flex-col gap-gutter-md">
+          <div id="chat-messages" class="flex flex-col gap-gutter-md max-h-[60vh] min-h-[240px] overflow-y-auto pr-gutter-xs"></div>
+          <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs">
+            <button type="button" class="chip quick-prompt" data-prompt="Comment vont mes signes vitaux ?">Signes vitaux</button>
+            <button type="button" class="chip quick-prompt" data-prompt="Fais le point sur l'état de mon matériel.">État matériel</button>
+            <button type="button" class="chip quick-prompt" data-prompt="Quelle météo pour les prochaines heures à ma position ?">Météo</button>
+            <button type="button" class="chip quick-prompt" data-prompt="Est-ce que je peux continuer jusqu'au prochain camp en sécurité ?">Continuer ?</button>
+          </div>
+          <form id="chat-form" class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <input id="chat-input" type="text" autocomplete="off" placeholder="Une question sur vos constantes, la météo ou le matériel…"
+              class="flex-1 rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-0">
+            <button id="chat-send" type="submit" class="btn-primary">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">send</span><span>Envoyer</span>
+            </button>
+          </form>
+        </article>
+      </section>
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-title text-title-sm">Contexte actif</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Direct</span>
+        </div>
+        <div id="a-alerts" class="flex flex-col gap-gutter-md"></div>
+        <article class="card flex flex-col gap-gutter-sm">
+          <header class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">bolt</span>
+            <h3 class="font-label text-label-lg">Demander une décision</h3>
+          </header>
+          <button type="button" class="btn-primary w-full quick-send" data-prompt="Analyse toutes mes données et dis-moi ce que je dois faire maintenant, par ordre de priorité.">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">checklist</span><span>Que dois-je faire maintenant ?</span>
+          </button>
+          <button type="button" class="btn-secondary w-full quick-send" data-prompt="Combien de temps puis-je tenir avec mes réserves actuelles (eau, nourriture, oxygène, batteries) ?">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">hourglass_bottom</span><span>Autonomie restante</span>
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <!-- ===== VUE : Carte GPS ===== -->
+    <main id="view-carte" data-view class="hidden grid grid-cols-1 md:grid-cols-[1.65fr_1fr] gap-gutter-md items-start flex-1">
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-title text-title-sm">Carte GPS · <span id="m-lieu">—</span></h2>
+          <button id="m-center" type="button" class="chip"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">my_location</span>Centrer</button>
+        </div>
+        <article class="card p-gutter-md">
+          <div id="map" class="w-full h-[420px] md:h-[520px] rounded border border-light-outline-variant bg-light-surface-container-low"></div>
+        </article>
+      </section>
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-title text-title-sm">Télémétrie GPS</h2>
+          <span id="m-maj" class="font-label text-label-sm text-light-on-surface-variant"></span>
+        </div>
+        <article class="card flex flex-col gap-gutter-sm">
+          <span class="tile-label">Position actuelle</span>
+          <p id="m-pos" class="font-metric text-metric-md tabular-nums">—</p>
+          <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+            <div class="tile"><span class="tile-label">Altitude</span><span id="m-alt" class="font-metric text-metric-md tabular-nums">—</span></div>
+            <div class="tile"><span class="tile-label">Cap</span><span id="m-cap" class="font-metric text-metric-md tabular-nums">—</span></div>
+            <div class="tile"><span class="tile-label">Vitesse</span><span id="m-speed" class="font-metric text-metric-md tabular-nums">—</span></div>
+          </div>
+        </article>
+        <article class="card flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-lg">Étapes du voyage</h3>
+          <div id="m-trips" class="flex flex-col gap-gutter-sm"></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- ===== VUE : Matériel ===== -->
+    <main id="view-materiel" data-view class="hidden flex flex-col gap-gutter-md flex-1">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xs">
+        <div>
+          <h2 class="font-title text-title-sm">Matériel &amp; états</h2>
+          <p id="e-summary" class="font-body text-body-sm text-light-on-surface-variant">—</p>
+        </div>
+        <div id="e-filters" class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filtrer par catégorie"></div>
+      </div>
+      <section id="e-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch"></section>
+    </main>
+
+    <!-- ===== VUE : Paramètres ===== -->
+    <main id="view-parametres" data-view class="hidden flex flex-col gap-gutter-md flex-1">
+      <div class="flex items-center justify-between px-gutter-xs">
+        <h2 class="font-title text-title-sm">Paramètres capteurs &amp; système</h2>
+        <span class="font-label text-label-sm text-light-on-surface-variant">Seuils issus de data.json</span>
+      </div>
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+        <article class="card flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">tune</span>
+            <h3 class="font-title text-title-sm">Seuils d'alerte vitaux</h3>
+          </header>
+          <div id="s-seuils" class="flex flex-col gap-gutter-sm"></div>
+        </article>
+        <article class="card flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">sync</span>
+            <h3 class="font-title text-title-sm">Synchronisation</h3>
+          </header>
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="row cursor-pointer">
+              <span class="font-body text-body-md">Actualisation automatique (10 s)</span>
+              <input id="s-auto" type="checkbox" class="rounded-sm text-light-primary focus:ring-0">
+            </label>
+            <label class="row cursor-pointer">
+              <span class="font-body text-body-md">Météo en direct (Open-Meteo)</span>
+              <input id="s-live-weather" type="checkbox" class="rounded-sm text-light-primary focus:ring-0">
+            </label>
+            <div class="row">
+              <span class="font-body text-body-md">Liaison</span>
+              <span id="s-liaison" class="font-metric text-metric-sm text-light-primary">—</span>
+            </div>
+          </div>
+        </article>
+        <article class="card flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">badge</span>
+            <h3 class="font-title text-title-sm">Fiche explorateur</h3>
+          </header>
+          <div id="s-fiche" class="flex flex-col gap-gutter-sm"></div>
+        </article>
+        <article class="card flex flex-col gap-gutter-md self-start w-full">
+          <header class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">build</span>
+            <h3 class="font-title text-title-sm">Diagnostic</h3>
+          </header>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="s-test" type="button" class="btn-primary">Tester la liaison serveur</button>
+            <button id="s-refresh" type="button" class="btn-secondary">Recharger les données</button>
+          </div>
+          <p id="s-test-result" class="font-body text-body-sm text-light-on-surface-variant"></p>
+        </article>
+      </section>
+    </main>
+
+    <!-- ===== Pied de page ===== -->
+    <footer class="mt-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-lg py-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xs">
+          <span id="f-combi-icon" class="material-symbols-outlined text-title-sm text-vital-normal" aria-hidden="true">battery_5_bar</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Batterie combi</span>
+          <span id="f-combi" class="font-metric text-metric-sm tabular-nums">—</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">tablet_mac</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Tablette</span>
+          <span id="f-tablet" class="font-metric text-metric-sm tabular-nums">—</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-sm text-light-primary" aria-hidden="true">satellite_alt</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Signal</span>
+          <span id="f-signal" class="font-metric text-metric-sm tabular-nums">—</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-sm text-light-secondary" aria-hidden="true">location_on</span>
+          <span id="f-pos" class="font-metric text-metric-sm tabular-nums">—</span>
+        </div>
+        <span id="f-sync" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">—</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== Menu latéral ===== -->
+  <dialog id="nav-drawer" class="m-0 ml-auto h-full max-h-none w-80 bg-light-surface-container-lowest text-light-on-surface border-l border-light-outline-variant p-gutter-xl shadow-lg">
+    <header class="flex items-center justify-between pb-gutter-lg border-b border-light-outline-variant">
+      <h2 class="font-headline text-headline-md">Menu expédition</h2>
+      <button id="close-drawer-btn" type="button" aria-label="Fermer le menu" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav aria-label="Navigation principale" class="py-gutter-lg flex flex-col gap-gutter-sm">
+      <a href="#dashboard" data-nav="dashboard" class="nav-link"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">monitoring</span>Tableau de bord</a>
+      <a href="#assistant" data-nav="assistant" class="nav-link"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">smart_toy</span>Assistant IA</a>
+      <a href="#carte" data-nav="carte" class="nav-link"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">map</span>Carte GPS</a>
+      <a href="#materiel" data-nav="materiel" class="nav-link"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">backpack</span>Matériel &amp; états</a>
+      <a href="#parametres" data-nav="parametres" class="nav-link"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">settings</span>Paramètres</a>
+    </nav>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>

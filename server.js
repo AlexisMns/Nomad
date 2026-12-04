@@ -40,6 +40,12 @@ const server = http.createServer(async (req, res) => {
 
 
     /* Route API */
+    if (req.url === '/api/data') {
+        const data = JSON.parse(fs.readFileSync('data.json', 'utf8'));
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(data));
+        return;
+    }
     if (req.url === '/api/equipment') {
         const texte = fs.readFileSync('data.json', 'utf8');   // 1. lire le fichier (texte)
         const data = JSON.parse(texte);                       // 2. texte vers objet JS
@@ -66,7 +72,7 @@ const server = http.createServer(async (req, res) => {
             let body = '';
             for await (const morceau of req) body += morceau;
             const messages = [
-                { role: 'system', content: "Tu es l'assistant de bord d'un explorateur. Utilise les outils pour avoir des données à jour. Réponds court, en français." },
+                { role: 'system', content: "Tu es l'assistant de bord d'un explorateur dans le désert du Namib. Utilise TOUJOURS l'outil qui correspond à la question (matériel → get_equipment, santé → get_vitals, météo → get_weather, itinéraire → get_trips), et plusieurs outils si la question le demande. Signale ce qui est proche d'un seuil d'alerte. Réponds court, en français." },
                 ...JSON.parse(body).messages,
             ];
 
